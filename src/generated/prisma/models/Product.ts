@@ -42,10 +42,11 @@ export type ProductMinAggregateOutputType = {
   size: string | null
   manufacturer: string | null
   publisher_id: string | null
-  created_at: Date | null
   price: number | null
   count: number | null
   description: string | null
+  created_at: Date | null
+  deleted_at: Date | null
 }
 
 export type ProductMaxAggregateOutputType = {
@@ -54,10 +55,11 @@ export type ProductMaxAggregateOutputType = {
   size: string | null
   manufacturer: string | null
   publisher_id: string | null
-  created_at: Date | null
   price: number | null
   count: number | null
   description: string | null
+  created_at: Date | null
+  deleted_at: Date | null
 }
 
 export type ProductCountAggregateOutputType = {
@@ -66,10 +68,11 @@ export type ProductCountAggregateOutputType = {
   size: number
   manufacturer: number
   publisher_id: number
-  created_at: number
   price: number
   count: number
   description: number
+  created_at: number
+  deleted_at: number
   _all: number
 }
 
@@ -90,10 +93,11 @@ export type ProductMinAggregateInputType = {
   size?: true
   manufacturer?: true
   publisher_id?: true
-  created_at?: true
   price?: true
   count?: true
   description?: true
+  created_at?: true
+  deleted_at?: true
 }
 
 export type ProductMaxAggregateInputType = {
@@ -102,10 +106,11 @@ export type ProductMaxAggregateInputType = {
   size?: true
   manufacturer?: true
   publisher_id?: true
-  created_at?: true
   price?: true
   count?: true
   description?: true
+  created_at?: true
+  deleted_at?: true
 }
 
 export type ProductCountAggregateInputType = {
@@ -114,10 +119,11 @@ export type ProductCountAggregateInputType = {
   size?: true
   manufacturer?: true
   publisher_id?: true
-  created_at?: true
   price?: true
   count?: true
   description?: true
+  created_at?: true
+  deleted_at?: true
   _all?: true
 }
 
@@ -213,10 +219,11 @@ export type ProductGroupByOutputType = {
   size: string
   manufacturer: string
   publisher_id: string | null
-  created_at: Date
   price: number
   count: number
   description: string
+  created_at: Date
+  deleted_at: Date | null
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -248,10 +255,11 @@ export type ProductWhereInput = {
   size?: Prisma.StringFilter<"Product"> | string
   manufacturer?: Prisma.StringFilter<"Product"> | string
   publisher_id?: Prisma.StringNullableFilter<"Product"> | string | null
-  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
   price?: Prisma.FloatFilter<"Product"> | number
   count?: Prisma.IntFilter<"Product"> | number
   description?: Prisma.StringFilter<"Product"> | string
+  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
   publisher?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -261,10 +269,11 @@ export type ProductOrderByWithRelationInput = {
   size?: Prisma.SortOrder
   manufacturer?: Prisma.SortOrder
   publisher_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_at?: Prisma.SortOrder
   price?: Prisma.SortOrder
   count?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   publisher?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -277,10 +286,11 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   size?: Prisma.StringFilter<"Product"> | string
   manufacturer?: Prisma.StringFilter<"Product"> | string
   publisher_id?: Prisma.StringNullableFilter<"Product"> | string | null
-  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
   price?: Prisma.FloatFilter<"Product"> | number
   count?: Prisma.IntFilter<"Product"> | number
   description?: Prisma.StringFilter<"Product"> | string
+  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
   publisher?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "product_id">
 
@@ -290,10 +300,11 @@ export type ProductOrderByWithAggregationInput = {
   size?: Prisma.SortOrder
   manufacturer?: Prisma.SortOrder
   publisher_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_at?: Prisma.SortOrder
   price?: Prisma.SortOrder
   count?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
   _avg?: Prisma.ProductAvgOrderByAggregateInput
   _max?: Prisma.ProductMaxOrderByAggregateInput
@@ -310,10 +321,11 @@ export type ProductScalarWhereWithAggregatesInput = {
   size?: Prisma.StringWithAggregatesFilter<"Product"> | string
   manufacturer?: Prisma.StringWithAggregatesFilter<"Product"> | string
   publisher_id?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
-  created_at?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   price?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   count?: Prisma.IntWithAggregatesFilter<"Product"> | number
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  created_at?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
 }
 
 export type ProductCreateInput = {
@@ -321,10 +333,11 @@ export type ProductCreateInput = {
   name: string
   size: string
   manufacturer: string
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
   publisher?: Prisma.UserCreateNestedOneWithoutProductsInput
 }
 
@@ -334,10 +347,11 @@ export type ProductUncheckedCreateInput = {
   size: string
   manufacturer: string
   publisher_id?: string | null
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type ProductUpdateInput = {
@@ -345,10 +359,11 @@ export type ProductUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publisher?: Prisma.UserUpdateOneWithoutProductsNestedInput
 }
 
@@ -358,10 +373,11 @@ export type ProductUncheckedUpdateInput = {
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
   publisher_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProductCreateManyInput = {
@@ -370,10 +386,11 @@ export type ProductCreateManyInput = {
   size: string
   manufacturer: string
   publisher_id?: string | null
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type ProductUpdateManyMutationInput = {
@@ -381,10 +398,11 @@ export type ProductUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProductUncheckedUpdateManyInput = {
@@ -393,10 +411,11 @@ export type ProductUncheckedUpdateManyInput = {
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
   publisher_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProductListRelationFilter = {
@@ -415,10 +434,11 @@ export type ProductCountOrderByAggregateInput = {
   size?: Prisma.SortOrder
   manufacturer?: Prisma.SortOrder
   publisher_id?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
   price?: Prisma.SortOrder
   count?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type ProductAvgOrderByAggregateInput = {
@@ -432,10 +452,11 @@ export type ProductMaxOrderByAggregateInput = {
   size?: Prisma.SortOrder
   manufacturer?: Prisma.SortOrder
   publisher_id?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
   price?: Prisma.SortOrder
   count?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type ProductMinOrderByAggregateInput = {
@@ -444,10 +465,11 @@ export type ProductMinOrderByAggregateInput = {
   size?: Prisma.SortOrder
   manufacturer?: Prisma.SortOrder
   publisher_id?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
   price?: Prisma.SortOrder
   count?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type ProductSumOrderByAggregateInput = {
@@ -522,10 +544,11 @@ export type ProductCreateWithoutPublisherInput = {
   name: string
   size: string
   manufacturer: string
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type ProductUncheckedCreateWithoutPublisherInput = {
@@ -533,10 +556,11 @@ export type ProductUncheckedCreateWithoutPublisherInput = {
   name: string
   size: string
   manufacturer: string
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type ProductCreateOrConnectWithoutPublisherInput = {
@@ -574,10 +598,11 @@ export type ProductScalarWhereInput = {
   size?: Prisma.StringFilter<"Product"> | string
   manufacturer?: Prisma.StringFilter<"Product"> | string
   publisher_id?: Prisma.StringNullableFilter<"Product"> | string | null
-  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
   price?: Prisma.FloatFilter<"Product"> | number
   count?: Prisma.IntFilter<"Product"> | number
   description?: Prisma.StringFilter<"Product"> | string
+  created_at?: Prisma.DateTimeFilter<"Product"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"Product"> | Date | string | null
 }
 
 export type ProductCreateManyPublisherInput = {
@@ -585,10 +610,11 @@ export type ProductCreateManyPublisherInput = {
   name: string
   size: string
   manufacturer: string
-  created_at?: Date | string
   price: number
   count: number
   description: string
+  created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type ProductUpdateWithoutPublisherInput = {
@@ -596,10 +622,11 @@ export type ProductUpdateWithoutPublisherInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProductUncheckedUpdateWithoutPublisherInput = {
@@ -607,10 +634,11 @@ export type ProductUncheckedUpdateWithoutPublisherInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type ProductUncheckedUpdateManyWithoutPublisherInput = {
@@ -618,10 +646,11 @@ export type ProductUncheckedUpdateManyWithoutPublisherInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.StringFieldUpdateOperationsInput | string
   manufacturer?: Prisma.StringFieldUpdateOperationsInput | string
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   count?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -632,10 +661,11 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   size?: boolean
   manufacturer?: boolean
   publisher_id?: boolean
-  created_at?: boolean
   price?: boolean
   count?: boolean
   description?: boolean
+  created_at?: boolean
+  deleted_at?: boolean
   publisher?: boolean | Prisma.Product$publisherArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -645,10 +675,11 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   size?: boolean
   manufacturer?: boolean
   publisher_id?: boolean
-  created_at?: boolean
   price?: boolean
   count?: boolean
   description?: boolean
+  created_at?: boolean
+  deleted_at?: boolean
   publisher?: boolean | Prisma.Product$publisherArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -658,10 +689,11 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   size?: boolean
   manufacturer?: boolean
   publisher_id?: boolean
-  created_at?: boolean
   price?: boolean
   count?: boolean
   description?: boolean
+  created_at?: boolean
+  deleted_at?: boolean
   publisher?: boolean | Prisma.Product$publisherArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -671,13 +703,14 @@ export type ProductSelectScalar = {
   size?: boolean
   manufacturer?: boolean
   publisher_id?: boolean
-  created_at?: boolean
   price?: boolean
   count?: boolean
   description?: boolean
+  created_at?: boolean
+  deleted_at?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"product_id" | "name" | "size" | "manufacturer" | "publisher_id" | "created_at" | "price" | "count" | "description", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"product_id" | "name" | "size" | "manufacturer" | "publisher_id" | "price" | "count" | "description" | "created_at" | "deleted_at", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   publisher?: boolean | Prisma.Product$publisherArgs<ExtArgs>
 }
@@ -699,10 +732,11 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     size: string
     manufacturer: string
     publisher_id: string | null
-    created_at: Date
     price: number
     count: number
     description: string
+    created_at: Date
+    deleted_at: Date | null
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -1132,10 +1166,11 @@ export interface ProductFieldRefs {
   readonly size: Prisma.FieldRef<"Product", 'String'>
   readonly manufacturer: Prisma.FieldRef<"Product", 'String'>
   readonly publisher_id: Prisma.FieldRef<"Product", 'String'>
-  readonly created_at: Prisma.FieldRef<"Product", 'DateTime'>
   readonly price: Prisma.FieldRef<"Product", 'Float'>
   readonly count: Prisma.FieldRef<"Product", 'Int'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
+  readonly created_at: Prisma.FieldRef<"Product", 'DateTime'>
+  readonly deleted_at: Prisma.FieldRef<"Product", 'DateTime'>
 }
     
 

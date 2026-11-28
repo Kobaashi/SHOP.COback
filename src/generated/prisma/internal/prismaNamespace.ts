@@ -684,7 +684,10 @@ export const UserScalarFieldEnum = {
   user_id: 'user_id',
   email: 'email',
   name: 'name',
-  role: 'role'
+  password: 'password',
+  role: 'role',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -694,7 +697,8 @@ export const SellerProfileScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
   shop_name: 'shop_name',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 } as const
 
 export type SellerProfileScalarFieldEnum = (typeof SellerProfileScalarFieldEnum)[keyof typeof SellerProfileScalarFieldEnum]
@@ -706,10 +710,11 @@ export const ProductScalarFieldEnum = {
   size: 'size',
   manufacturer: 'manufacturer',
   publisher_id: 'publisher_id',
-  created_at: 'created_at',
   price: 'price',
   count: 'count',
-  description: 'description'
+  description: 'description',
+  created_at: 'created_at',
+  deleted_at: 'deleted_at'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]

@@ -29,6 +29,7 @@ export type SellerProfileMinAggregateOutputType = {
   user_id: string | null
   shop_name: string | null
   created_at: Date | null
+  deleted_at: Date | null
 }
 
 export type SellerProfileMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type SellerProfileMaxAggregateOutputType = {
   user_id: string | null
   shop_name: string | null
   created_at: Date | null
+  deleted_at: Date | null
 }
 
 export type SellerProfileCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type SellerProfileCountAggregateOutputType = {
   user_id: number
   shop_name: number
   created_at: number
+  deleted_at: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type SellerProfileMinAggregateInputType = {
   user_id?: true
   shop_name?: true
   created_at?: true
+  deleted_at?: true
 }
 
 export type SellerProfileMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type SellerProfileMaxAggregateInputType = {
   user_id?: true
   shop_name?: true
   created_at?: true
+  deleted_at?: true
 }
 
 export type SellerProfileCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type SellerProfileCountAggregateInputType = {
   user_id?: true
   shop_name?: true
   created_at?: true
+  deleted_at?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type SellerProfileGroupByOutputType = {
   user_id: string
   shop_name: string
   created_at: Date
+  deleted_at: Date | null
   _count: SellerProfileCountAggregateOutputType | null
   _min: SellerProfileMinAggregateOutputType | null
   _max: SellerProfileMaxAggregateOutputType | null
@@ -174,6 +181,7 @@ export type sellerProfileWhereInput = {
   user_id?: Prisma.StringFilter<"sellerProfile"> | string
   shop_name?: Prisma.StringFilter<"sellerProfile"> | string
   created_at?: Prisma.DateTimeFilter<"sellerProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"sellerProfile"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -182,6 +190,7 @@ export type sellerProfileOrderByWithRelationInput = {
   user_id?: Prisma.SortOrder
   shop_name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -193,6 +202,7 @@ export type sellerProfileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.sellerProfileWhereInput | Prisma.sellerProfileWhereInput[]
   shop_name?: Prisma.StringFilter<"sellerProfile"> | string
   created_at?: Prisma.DateTimeFilter<"sellerProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableFilter<"sellerProfile"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "user_id">
 
@@ -201,6 +211,7 @@ export type sellerProfileOrderByWithAggregationInput = {
   user_id?: Prisma.SortOrder
   shop_name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.sellerProfileCountOrderByAggregateInput
   _max?: Prisma.sellerProfileMaxOrderByAggregateInput
   _min?: Prisma.sellerProfileMinOrderByAggregateInput
@@ -214,12 +225,14 @@ export type sellerProfileScalarWhereWithAggregatesInput = {
   user_id?: Prisma.StringWithAggregatesFilter<"sellerProfile"> | string
   shop_name?: Prisma.StringWithAggregatesFilter<"sellerProfile"> | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"sellerProfile"> | Date | string
+  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"sellerProfile"> | Date | string | null
 }
 
 export type sellerProfileCreateInput = {
   id?: string
   shop_name: string
   created_at?: Date | string
+  deleted_at?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSeller_profileInput
 }
 
@@ -228,12 +241,14 @@ export type sellerProfileUncheckedCreateInput = {
   user_id: string
   shop_name: string
   created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type sellerProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSeller_profileNestedInput
 }
 
@@ -242,6 +257,7 @@ export type sellerProfileUncheckedUpdateInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type sellerProfileCreateManyInput = {
@@ -249,12 +265,14 @@ export type sellerProfileCreateManyInput = {
   user_id: string
   shop_name: string
   created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type sellerProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type sellerProfileUncheckedUpdateManyInput = {
@@ -262,6 +280,7 @@ export type sellerProfileUncheckedUpdateManyInput = {
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SellerProfileNullableScalarRelationFilter = {
@@ -274,6 +293,7 @@ export type sellerProfileCountOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   shop_name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type sellerProfileMaxOrderByAggregateInput = {
@@ -281,6 +301,7 @@ export type sellerProfileMaxOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   shop_name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type sellerProfileMinOrderByAggregateInput = {
@@ -288,6 +309,7 @@ export type sellerProfileMinOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   shop_name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  deleted_at?: Prisma.SortOrder
 }
 
 export type sellerProfileCreateNestedOneWithoutUserInput = {
@@ -322,20 +344,18 @@ export type sellerProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.sellerProfileUpdateToOneWithWhereWithoutUserInput, Prisma.sellerProfileUpdateWithoutUserInput>, Prisma.sellerProfileUncheckedUpdateWithoutUserInput>
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type sellerProfileCreateWithoutUserInput = {
   id?: string
   shop_name: string
   created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type sellerProfileUncheckedCreateWithoutUserInput = {
   id?: string
   shop_name: string
   created_at?: Date | string
+  deleted_at?: Date | string | null
 }
 
 export type sellerProfileCreateOrConnectWithoutUserInput = {
@@ -358,12 +378,14 @@ export type sellerProfileUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type sellerProfileUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shop_name?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -373,6 +395,7 @@ export type sellerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   user_id?: boolean
   shop_name?: boolean
   created_at?: boolean
+  deleted_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sellerProfile"]>
 
@@ -381,6 +404,7 @@ export type sellerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   user_id?: boolean
   shop_name?: boolean
   created_at?: boolean
+  deleted_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sellerProfile"]>
 
@@ -389,6 +413,7 @@ export type sellerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   user_id?: boolean
   shop_name?: boolean
   created_at?: boolean
+  deleted_at?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sellerProfile"]>
 
@@ -397,9 +422,10 @@ export type sellerProfileSelectScalar = {
   user_id?: boolean
   shop_name?: boolean
   created_at?: boolean
+  deleted_at?: boolean
 }
 
-export type sellerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "shop_name" | "created_at", ExtArgs["result"]["sellerProfile"]>
+export type sellerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "shop_name" | "created_at" | "deleted_at", ExtArgs["result"]["sellerProfile"]>
 export type sellerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -420,6 +446,7 @@ export type $sellerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
     user_id: string
     shop_name: string
     created_at: Date
+    deleted_at: Date | null
   }, ExtArgs["result"]["sellerProfile"]>
   composites: {}
 }
@@ -848,6 +875,7 @@ export interface sellerProfileFieldRefs {
   readonly user_id: Prisma.FieldRef<"sellerProfile", 'String'>
   readonly shop_name: Prisma.FieldRef<"sellerProfile", 'String'>
   readonly created_at: Prisma.FieldRef<"sellerProfile", 'DateTime'>
+  readonly deleted_at: Prisma.FieldRef<"sellerProfile", 'DateTime'>
 }
     
 
