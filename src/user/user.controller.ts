@@ -1,9 +1,12 @@
 import {
   BadRequestException,
+  Body,
   Controller,
   Get,
+  Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { UserReposiroty } from './user.repository.js';
@@ -12,68 +15,40 @@ import type { UpdateUser } from '../interface/user.interface.js';
 
 @Controller('user')
 export class UserController {
-  constructor(
-    private readonly userService: UserService,
-    private readonly UserRepo: UserReposiroty,
-  ) {}
+  constructor(private readonly userService: UserService) {}
 
-  @Get()
-  async findUserByEmail(email: string) {
-    if (!email) {
-      throw new BadRequestException('email query parameter is required');
-    }
-
-    return await this.UserRepo.findByEmail(email);
+  @Get('email/:email')
+  async findUserByEmail(@Param('email') email: string) {
+    return await this.userService.findUserByEmail(email);
   }
 
-  @Get()
-  async findUserById(id: string) {
-    if (!id) {
-      throw new BadRequestException('id query parameter is required');
-    }
-
-    return await this.UserRepo.findById(id);
+  @Get('id/:id')
+  async findUserById(@Param('id') id: string) {
+    return await this.userService.findUserById(id);
   }
 
-  @Patch()
-  async grantSellerRole(id: string) {
-    if (!id) {
-      throw new BadRequestException('id query parameter is required');
-    }
-
-    return await this.UserRepo.grantSellerRole(id);
+  @Patch('role/:id/grant')
+  async grantSellerRole(@Param('id') id: string) {
+    return await this.userService.grantSellerRole(id);
   }
 
-  @Patch()
-  async revokeSellerRole(id: string) {
-    if (!id) {
-      throw new BadRequestException('id query parameter is required');
-    }
-
-    return await this.UserRepo.revokeSellerRole(id);
+  @Patch('role/:id/revoke')
+  async revokeSellerRole(@Param('id') id: string) {
+    return await this.userService.revokeSellerRole(id);
   }
 
-  @Post()
-  async createUser(UserDto: UserDTO) {
-    return await this.UserRepo.createUser(UserDto);
+  @Post('/create')
+  async createUser(@Body() userDto: UserDTO) {
+    return await this.userService.createUser(userDto);
   }
 
-  @Patch()
-  async updateUser(id: string, passData?: UpdateUser) {
-    if (!id) {
-      throw new BadRequestException('id query parameter is required');
-    }
-
-    return await this.UserRepo.updateUser(id, passData);
+  @Patch('/:id/update')
+  async updateUser(@Param('id') id: string, @Body() passData?: UpdateUser) {
+    return await this.userService.updateUser(id, passData);
   }
 
-  // used patch for soft delete
-  @Patch()
-  async deleteUser(id: string) {
-    if (!id) {
-      throw new BadRequestException('id query parameter is required');
-    }
-
-    return await this.UserRepo.deleteUser(id);
+  @Patch('/:id/delete')
+  async deleteUser(@Param('id') id: string) {
+    return await this.userService.deleteUser(id);
   }
 }

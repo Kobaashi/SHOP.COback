@@ -70,7 +70,6 @@ export class UserReposiroty {
         email: UserDto.email,
         name: UserDto.name,
         password: hashpassword,
-        role: UserRole.USER,
       },
     });
 

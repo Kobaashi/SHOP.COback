@@ -9,5 +9,6 @@ export class UserDTO {
   name!: string;
 
   @IsString()
+  @MinLength(8)
   password: string;
 }
